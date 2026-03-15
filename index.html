@@ -130,18 +130,6 @@
       .footer-grid{grid-template-columns:1fr;}
       .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
     }
-
-    /* SUCCESS POPUP */
-    .popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
-    .popup-overlay.active{display:flex;}
-    .popup-box{background:#fff;border-radius:24px;padding:48px 40px;text-align:center;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
-    @keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-    .popup-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--green),var(--green-mid));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin:0 auto 20px;box-shadow:0 8px 24px rgba(26,107,47,.35);}
-    .popup-box h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.5rem;color:var(--dark);margin-bottom:10px;}
-    .popup-box p{font-size:.88rem;color:#555;line-height:1.7;margin-bottom:28px;}
-    .popup-close{background:linear-gradient(135deg,var(--green),var(--green-mid));color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:.95rem;padding:12px 36px;border:none;border-radius:12px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(26,107,47,.3);}
-    .popup-close:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,47,.4);}
-    .popup-tick{display:block;margin:0 auto 6px;}
   </style>
 </head>
 <body>
@@ -149,7 +137,7 @@
 <!-- TICKER -->
 <div class="ticker-bar">
   <span class="ticker-inner">
-    📞 Helpline: 7668039141 | 9368372889 | 9368546898 &nbsp;&nbsp;|&nbsp;&nbsp; ⏰ समय: 10AM – 5PM (रविवार अवकाश) &nbsp;&nbsp;|&nbsp;&nbsp; 📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cfbfa2a4a6bcaea1e1a8a0b98fa8a2aea6a3e1aca0a2">[email&#160;protected]</a> &nbsp;&nbsp;|&nbsp;&nbsp; ⚠️ यह पोर्टल पूर्णतः निःशुल्क है — कोई शुल्क न दें &nbsp;&nbsp;&nbsp;&nbsp;
+    📞 Helpline: 7668039141 | 9368372889 | 9368546898 &nbsp;&nbsp;|&nbsp;&nbsp; ⏰ समय: 10AM – 5PM (रविवार अवकाश) &nbsp;&nbsp;|&nbsp;&nbsp; 📧 pmkisan.gov@gmail.com &nbsp;&nbsp;|&nbsp;&nbsp; ⚠️ यह पोर्टल पूर्णतः निःशुल्क है — कोई शुल्क न दें &nbsp;&nbsp;&nbsp;&nbsp;
   </span>
 </div>
 
@@ -164,12 +152,12 @@
       </div>
     </a>
     <nav>
-      <a href="#">होम</a>
-      <a href="#">सर्विसेज</a>
-      <a href="#">Land Seeding</a>
-      <a href="#">Status</a>
-      <a href="#" class="active-page">📞 Contact</a>
-      <a href="#" class="csc-btn">CSC Login</a>
+      <a href="https://pmkisanwork.github.io/Home/">होम</a>
+      <a href="https://pmkisanwork.github.io/Allservicelink/">सर्विसेज</a>
+      <a href="https://pmkisanwork.github.io/LAND-SEEDING/">Land Seeding</a>
+      <a href="https://pmkisanwork.github.io/Status-/">Status</a>
+      <a href="https://pmkisanwork.github.io/Contact/" class="active-page">📞 Contact</a>
+      <a href="https://connect.csc.gov.in/account/authorize?response_type=code&client_id=0f8ca686-5a31-46b8-bb51-d9834ba9fa9d&redirect_uri=https%3A%2F%2Fdigitalseva.csc.gov.in%2Fauth%2Fcallback%2F&state=39404" class="csc-btn">CSC Login</a>
     </nav>
   </div>
 </header>
@@ -224,7 +212,7 @@
       <div class="ic">📧</div>
       <div>
         <h4>Email Address</h4>
-        <p><a href="/cdn-cgi/l/email-protection#d9a9b4b2b0aab8b7aeb6abb299beb4b8b0b5f7bab6b4"><span class="__cf_email__" data-cfemail="17677a7c7e6476796078657c57707a767e7b3974787a">[email&#160;protected]</span></a></p>
+        <p><a href="mailto:pmkisanwork@gmail.com">pmkisanwork@gmail.com</a></p>
         <p style="margin-top:4px;font-size:.78rem;color:#888;">कार्यदिवसों में 24 घंटे के अंदर जवाब</p>
       </div>
     </div>
@@ -320,7 +308,7 @@
           <textarea placeholder="अपनी समस्या या प्रश्न यहाँ विस्तार से लिखें..."></textarea>
         </div>
       </div>
-      <button class="submit-btn" onclick="submitForm()">📤 संदेश भेजें</button>
+      <button class="submit-btn">📤 संदेश भेजें</button>
     </div>
   </div>
 </div>
@@ -378,72 +366,17 @@
         <ul>
           <li><a href="tel:7668039141">📞 7668039141</a></li>
           <li><a href="tel:9368372889">📞 9368372889</a></li>
-          <li><a href="/cdn-cgi/l/email-protection#b9c9d4d2d0cad8d7ced6cbd2f9ded4d8d0d597dad6d4">✉️ <span class="__cf_email__" data-cfemail="79091412          <li><a href="mailto:support@allworkonline.xyz">✉️ support@allworkonline.xyz</a></li>
+          <li><a href="mailto:pmkisanwork@gmail.com">✉️ pmkisanwork@gmail.com</a></li>
+          <li><a href="#">💬 WhatsApp</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2024 All Work Online. सर्वाधिकार सुरक्षित।</span>
-      <a href="#">Privacy Policy</a>
+      <p>© 2025 All Work Online | Designed by S.S.G Web Developer & Technology</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
     </div>
   </div>
 </footer>
-
-<!-- SUCCESS POPUP -->
-<div class="popup-overlay" id="successPopup">
-  <div class="popup-box">
-    <div class="popup-icon">✅</div>
-    <h2>संदेश भेजा गया!</h2>
-    <p>आपका संदेश सफलतापूर्वक भेज दिया गया है।<br/>हमारी टीम जल्द ही आपसे संपर्क करेगी।<br/><strong>धन्यवाद! 🙏</strong></p>
-    <button class="popup-close" onclick="closePopup()">ठीक है, बंद करें</button>
-  </div>
-</div>
-
-<script>
-  function submitForm() {
-    // Basic validation
-    var inputs = document.querySelectorAll('.form-grid input, .form-grid select, .form-grid textarea');
-    var firstName = inputs[0].value.trim();
-    var mobile = inputs[2].value.trim();
-    var subject = inputs[4].value;
-
-    if (!firstName) {
-      alert('कृपया अपना नाम दर्ज करें।');
-      inputs[0].focus();
-      return;
-    }
-    if (!mobile || mobile.length < 10) {
-      alert('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
-      inputs[2].focus();
-      return;
-    }
-    if (!subject) {
-      alert('कृपया विषय चुनें।');
-      inputs[4].focus();
-      return;
-    }
-
-    // Show success popup
-    document.getElementById('successPopup').classList.add('active');
-
-    // Reset form
-    inputs.forEach(function(el) { el.value = ''; });
-  }
-
-  function closePopup() {
-    document.getElementById('successPopup').classList.remove('active');
-  }
-
-  // Close popup on overlay click
-  document.getElementById('successPopup').addEventListener('click', function(e) {
-    if (e.target === this) closePopup();
-  });
-
-  // Close popup on Escape key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closePopup();
-  });
-</script>
 
 </body>
 </html>

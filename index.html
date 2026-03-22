@@ -283,6 +283,11 @@
       <h3>📩 अपनी समस्या भेजें</h3>
       <p>नीचे फॉर्म भरें — आपकी समस्या सीधे <strong>Admin Dashboard</strong> तक पहुंचेगी।</p>
       <div class="form-grid" id="contactForm">
+        <div class="form-group full" style="background:linear-gradient(135deg,#e8f5ec,#f0fff4);border-radius:12px;padding:14px;border:2px solid var(--green-light);">
+          <label style="color:var(--green);font-size:.85rem;">🔢 PM KISAN Registration No. / Aadhaar No. *</label>
+          <input type="text" id="regNo" placeholder="अपना Registration Number या Aadhaar Number dalein" style="background:#fff;margin-top:4px;"/>
+          <span style="font-size:.72rem;color:#888;margin-top:4px;">यह नंबर आपके status track करने के लिए use होगा</span>
+        </div>
         <div class="form-group">
           <label>👤 First Name *</label>
           <input type="text" id="fName" placeholder="पहला नाम"/>
@@ -342,16 +347,17 @@
         <h4>🎫 आपका Tracking Number</h4>
         <div class="track-num" id="trackNumDisplay">—</div><br/>
         <button class="track-copy-btn" onclick="copyTrackNum()">📋 Copy करें</button>
-        <p class="track-note">⚠️ यह नंबर save करें — इससे आप अपने message का status देख सकते हैं</p>
+        <p class="track-note" style="margin-top:10px;">🔢 Registration No: <strong id="trackRegDisplay" style="color:#ffd24c;">—</strong></p>
+        <p class="track-note">⚠️ Registration Number से नीचे status track करें</p>
       </div>
     </div>
 
     <!-- TRACK STATUS -->
     <div class="track-section">
-      <h3>🔍 Message Status Track Karein</h3>
-      <p>Apna Tracking Number dalein aur status dekhhein</p>
+      <h3>🔍 Apna Status Track Karein</h3>
+      <p>Registration Number dalein — apni complaint ka status aur Admin reply dekhhein</p>
       <div class="track-inp-row">
-        <input class="track-inp" type="text" id="trackInp" placeholder="Tracking Number dalein (jaise: AWO-123456)"/>
+        <input class="track-inp" type="text" id="trackInp" placeholder="Registration No. / Aadhaar No. dalein"/>
         <button class="track-search-btn" onclick="trackMessage()">🔍 Track</button>
       </div>
       <div class="track-result" id="trackResult"></div>
@@ -506,6 +512,8 @@
     const subj  = document.getElementById('subj').value;
     const msg   = document.getElementById('msg').value.trim();
 
+    const regNo = document.getElementById('regNo').value.trim();
+    if (!regNo) { alert('Registration No. / Aadhaar No. zaroor bharein!'); return; }
     if (!fName) { alert('Pehla naam zaroor bharein!'); return; }
     if (!mob || !/^[0-9]{10}$/.test(mob)) { alert('Sahi 10 digit mobile number dalein!'); return; }
     if (!subj)  { alert('Samasya ka vishay chunein!'); return; }
@@ -520,6 +528,7 @@
     const newEntry = {
       id:        Date.now(),
       trackNum:  trackNum,
+      regNo:     regNo,
       name:      fName + ' ' + document.getElementById('lName').value.trim(),
       mobile:    mob,
       email:     document.getElementById('eml').value.trim() || 'Not provided',
@@ -550,6 +559,7 @@
       document.getElementById('successMsg').style.display = 'block';
       document.getElementById('trackBox').style.display = 'block';
       document.getElementById('trackNumDisplay').textContent = trackNum;
+      document.getElementById('trackRegDisplay').textContent = regNo;
     })
     .catch(() => {
       btn.disabled = false;
@@ -560,9 +570,9 @@
 
   // ── TRACK MESSAGE STATUS ──
   window.trackMessage = function() {
-    const inp = document.getElementById('trackInp').value.trim().toUpperCase();
+    const inp = document.getElementById('trackInp').value.trim();
     const resultDiv = document.getElementById('trackResult');
-    if (!inp) { alert('Tracking number dalein!'); return; }
+    if (!inp) { alert('Registration Number dalein!'); return; }
 
     resultDiv.style.display = 'block';
     resultDiv.innerHTML = '<p style="text-align:center;color:#888;padding:16px;">⏳ Searching...</p>';
@@ -571,29 +581,35 @@
     .then(r => r.json())
     .then(data => {
       const messages = (data.record && data.record.messages) ? data.record.messages : [];
-      const entry = messages.find(m => m.trackNum && m.trackNum.toUpperCase() === inp);
+      // Search by regNo (primary) or trackNum
+      const found = messages.filter(m =>
+        (m.regNo && m.regNo.toLowerCase() === inp.toLowerCase()) ||
+        (m.trackNum && m.trackNum.toUpperCase() === inp.toUpperCase())
+      );
 
-      if (!entry) {
-        resultDiv.innerHTML = '<div class="track-not-found">❌ Yah Tracking Number nahi mila. Sahi number dalein.</div>';
+      if (!found.length) {
+        resultDiv.innerHTML = '<div class="track-not-found">❌ Yah Registration Number nahi mila.<br/>Sahi number dalein ya pehle form submit karein.</div>';
         return;
       }
 
-      const statusClass = entry.status === 'Done' ? 'status-done' : entry.status === 'In Progress' ? 'status-progress' : 'status-pending';
-      const statusEmoji = entry.status === 'Done' ? '✅' : entry.status === 'In Progress' ? '🔄' : '⏳';
-
-      resultDiv.innerHTML = `
-        <div class="track-status-card">
-          <div class="ts-row"><span class="ts-label">🎫 Tracking No.</span><span class="ts-val" style="color:var(--green);font-size:1rem;">${entry.trackNum}</span></div>
+      let html = '';
+      found.forEach(entry => {
+        const statusClass = entry.status === 'Done' ? 'status-done' : entry.status === 'In Progress' ? 'status-progress' : 'status-pending';
+        const statusEmoji = entry.status === 'Done' ? '✅' : entry.status === 'In Progress' ? '🔄' : '⏳';
+        html += `
+        <div class="track-status-card" style="margin-bottom:12px;">
+          <div class="ts-row"><span class="ts-label">🔢 Reg. No.</span><span class="ts-val" style="color:var(--green);">${entry.regNo || '—'}</span></div>
+          <div class="ts-row"><span class="ts-label">🎫 Tracking No.</span><span class="ts-val">${entry.trackNum || '—'}</span></div>
           <div class="ts-row"><span class="ts-label">👤 Naam</span><span class="ts-val">${entry.name}</span></div>
           <div class="ts-row"><span class="ts-label">📋 Vishay</span><span class="ts-val">${entry.subject}</span></div>
           <div class="ts-row"><span class="ts-label">🕐 Submit Time</span><span class="ts-val">${entry.time}</span></div>
           <div class="ts-row"><span class="ts-label">📊 Status</span><span class="ts-val"><span class="status-badge ${statusClass}">${statusEmoji} ${entry.status || 'Pending'}</span></span></div>
-          ${entry.remark ? `
-          <div class="admin-reply-box">
-            <h5>💬 Admin ka Reply:</h5>
-            <p>${entry.remark}</p>
-          </div>` : '<p style="font-size:.78rem;color:#aaa;margin-top:10px;text-align:center;">Admin ne abhi reply nahi kiya hai — jald milega.</p>'}
+          ${entry.remark
+            ? `<div class="admin-reply-box"><h5>💬 Admin ka Reply:</h5><p>${entry.remark}</p></div>`
+            : '<p style="font-size:.78rem;color:#aaa;margin-top:10px;text-align:center;">⏳ Admin ne abhi reply nahi kiya — jald milega.</p>'}
         </div>`;
+      });
+      resultDiv.innerHTML = html;
     })
     .catch(() => {
       resultDiv.innerHTML = '<div class="track-not-found">❌ Load nahi hua. Internet check karein.</div>';
@@ -699,6 +715,7 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
           <span class="mc-subject ${entry.read ? '' : 'new'}">${entry.subject || '—'}</span>
+          <span style="font-size:.7rem;font-weight:700;color:#1a6b2f;background:#e8f5ec;padding:2px 8px;border-radius:20px;">🔢 ${entry.regNo || '—'}</span>
           <span style="font-size:.7rem;font-weight:700;color:#888;">🎫 ${entry.trackNum || '—'}</span>
           <span class="status-badge ${statusClass}">${entry.status || 'Pending'}</span>
         </div>

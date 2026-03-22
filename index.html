@@ -163,6 +163,47 @@
 
     @media(max-width:900px){.main-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
     @media(max-width:600px){nav{display:none;}.form-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;gap:10px;text-align:center;}.admin-stats{grid-template-columns:1fr 1fr;}}
+  
+    /* TRACKING NUMBER BOX */
+    .track-box{background:linear-gradient(135deg,#0f2518,#1a6b2f);border-radius:16px;padding:24px;margin-top:16px;text-align:center;display:none;}
+    .track-box h4{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;color:#ffd24c;margin-bottom:8px;}
+    .track-num{font-family:'Baloo 2',sans-serif;font-size:2rem;font-weight:800;color:#fff;letter-spacing:4px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 20px;display:inline-block;margin:8px 0;}
+    .track-copy-btn{background:var(--gold);color:var(--dark);border:none;font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:20px;cursor:pointer;margin-top:6px;}
+    .track-note{font-size:.75rem;color:rgba(255,255,255,.7);margin-top:8px;}
+
+    /* TRACK STATUS SECTION */
+    .track-section{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,.08);margin-top:20px;}
+    .track-section h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.1rem;color:var(--dark);margin-bottom:6px;}
+    .track-section p{font-size:.82rem;color:#666;margin-bottom:16px;}
+    .track-inp-row{display:flex;gap:10px;}
+    .track-inp{flex:1;padding:11px 14px;border:2px solid #d8ead8;border-radius:10px;font-family:'Poppins',sans-serif;font-size:.88rem;background:#fafff8;color:var(--dark);outline:none;}
+    .track-inp:focus{border-color:var(--green-mid);}
+    .track-search-btn{background:linear-gradient(135deg,var(--green),var(--green-mid));color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;padding:11px 20px;border:none;border-radius:10px;cursor:pointer;white-space:nowrap;}
+    .track-result{margin-top:16px;display:none;}
+    .track-status-card{background:#f8fdf8;border:2px solid var(--green-light);border-radius:14px;padding:20px;}
+    .ts-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e8f5ec;font-size:.84rem;}
+    .ts-row:last-child{border-bottom:none;}
+    .ts-label{color:#666;font-weight:600;}
+    .ts-val{color:var(--dark);font-weight:700;text-align:right;max-width:60%;}
+    .status-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:700;}
+    .status-pending{background:#fff3cd;color:#856404;}
+    .status-progress{background:#cff4fc;color:#055160;}
+    .status-done{background:#d1e7dd;color:#0a3622;}
+    .admin-reply-box{background:#fff8e1;border:2px solid var(--gold);border-radius:12px;padding:16px;margin-top:12px;}
+    .admin-reply-box h5{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:.85rem;color:#856404;margin-bottom:6px;}
+    .admin-reply-box p{font-size:.84rem;color:#5a3e00;line-height:1.6;}
+    .track-not-found{text-align:center;padding:20px;color:#888;font-size:.88rem;}
+
+    /* ADMIN REMARK/REPLY in msg card */
+    .remark-section{margin-top:12px;border-top:2px dashed #e8f5ec;padding-top:12px;}
+    .remark-section label{font-size:.75rem;font-weight:700;color:var(--green);display:block;margin-bottom:6px;}
+    .remark-inp{width:100%;padding:8px 12px;border:2px solid #d8ead8;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.82rem;background:#fafff8;color:var(--dark);outline:none;resize:vertical;min-height:60px;}
+    .remark-inp:focus{border-color:var(--green-mid);}
+    .status-select{padding:6px 10px;border:2px solid #d8ead8;border-radius:8px;font-family:'Poppins',sans-serif;font-size:.78rem;background:#fafff8;color:var(--dark);outline:none;margin-right:8px;}
+    .save-remark-btn{background:var(--green);color:#fff;border:none;font-size:.78rem;font-weight:700;padding:7px 16px;border-radius:8px;cursor:pointer;}
+    .save-remark-btn:hover{background:var(--green-mid);}
+    .existing-remark{background:#e8f5ec;border-radius:8px;padding:10px;margin-bottom:8px;font-size:.8rem;color:#1a6b2f;}
+
   </style>
 </head>
 <body>
@@ -297,6 +338,23 @@
         <h4>संदेश Admin तक पहुंच गया!</h4>
         <p>हमारी टीम जल्द ही आपसे संपर्क करेगी।</p>
       </div>
+      <div class="track-box" id="trackBox">
+        <h4>🎫 आपका Tracking Number</h4>
+        <div class="track-num" id="trackNumDisplay">—</div><br/>
+        <button class="track-copy-btn" onclick="copyTrackNum()">📋 Copy करें</button>
+        <p class="track-note">⚠️ यह नंबर save करें — इससे आप अपने message का status देख सकते हैं</p>
+      </div>
+    </div>
+
+    <!-- TRACK STATUS -->
+    <div class="track-section">
+      <h3>🔍 Message Status Track Karein</h3>
+      <p>Apna Tracking Number dalein aur status dekhhein</p>
+      <div class="track-inp-row">
+        <input class="track-inp" type="text" id="trackInp" placeholder="Tracking Number dalein (jaise: AWO-123456)"/>
+        <button class="track-search-btn" onclick="trackMessage()">🔍 Track</button>
+      </div>
+      <div class="track-result" id="trackResult"></div>
     </div>
   </div>
 </div>
@@ -430,6 +488,17 @@
   const API_KEY = '$2a$10$9kuLNwd/uMVtm4.fPH8JPO9/joJJJ0fdUZuOPAhFq9xEZ3cyLg24O';
   const BIN_URL = 'https://api.jsonbin.io/v3/b/' + BIN_ID;
 
+  // Generate Tracking Number
+  function genTrackNum() {
+    const num = Math.floor(100000 + Math.random() * 900000);
+    return 'AWO-' + num;
+  }
+
+  window.copyTrackNum = function() {
+    const t = document.getElementById('trackNumDisplay').textContent;
+    navigator.clipboard.writeText(t).then(() => alert('✅ Tracking Number copy ho gaya: ' + t));
+  };
+
   // ── SUBMIT FORM → JSONBin ──
   window.submitForm = function() {
     const fName = document.getElementById('fName').value.trim();
@@ -446,43 +515,41 @@
     btn.disabled = true;
     btn.textContent = '⏳ Bheja ja raha hai...';
 
+    const trackNum = genTrackNum();
+
     const newEntry = {
-      id:      Date.now(),
-      name:    fName + ' ' + document.getElementById('lName').value.trim(),
-      mobile:  mob,
-      email:   document.getElementById('eml').value.trim() || 'Not provided',
-      subject: subj,
-      state:   document.getElementById('sta').value || 'Not provided',
-      message: msg,
-      time:    new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata', hour12:true}),
-      read:    false
+      id:        Date.now(),
+      trackNum:  trackNum,
+      name:      fName + ' ' + document.getElementById('lName').value.trim(),
+      mobile:    mob,
+      email:     document.getElementById('eml').value.trim() || 'Not provided',
+      subject:   subj,
+      state:     document.getElementById('sta').value || 'Not provided',
+      message:   msg,
+      time:      new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata', hour12:true}),
+      status:    'Pending',
+      remark:    '',
+      read:      false
     };
 
-    // Step 1: Pehle current data fetch karo
-    fetch(BIN_URL + '/latest', {
-      headers: { 'X-Master-Key': API_KEY }
-    })
+    fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': API_KEY } })
     .then(r => r.json())
     .then(data => {
       const messages = (data.record && data.record.messages) ? data.record.messages : [];
       messages.unshift(newEntry);
-
-      // Step 2: Updated data save karo
       return fetch(BIN_URL, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Master-Key': API_KEY
-        },
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
         body: JSON.stringify({ messages })
       });
     })
-    .then(r => r.json())
     .then(() => {
       document.getElementById('contactForm').style.opacity = '0.4';
       document.getElementById('contactForm').style.pointerEvents = 'none';
       btn.style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('trackBox').style.display = 'block';
+      document.getElementById('trackNumDisplay').textContent = trackNum;
     })
     .catch(() => {
       btn.disabled = false;
@@ -491,9 +558,53 @@
     });
   };
 
+  // ── TRACK MESSAGE STATUS ──
+  window.trackMessage = function() {
+    const inp = document.getElementById('trackInp').value.trim().toUpperCase();
+    const resultDiv = document.getElementById('trackResult');
+    if (!inp) { alert('Tracking number dalein!'); return; }
+
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p style="text-align:center;color:#888;padding:16px;">⏳ Searching...</p>';
+
+    fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': API_KEY } })
+    .then(r => r.json())
+    .then(data => {
+      const messages = (data.record && data.record.messages) ? data.record.messages : [];
+      const entry = messages.find(m => m.trackNum && m.trackNum.toUpperCase() === inp);
+
+      if (!entry) {
+        resultDiv.innerHTML = '<div class="track-not-found">❌ Yah Tracking Number nahi mila. Sahi number dalein.</div>';
+        return;
+      }
+
+      const statusClass = entry.status === 'Done' ? 'status-done' : entry.status === 'In Progress' ? 'status-progress' : 'status-pending';
+      const statusEmoji = entry.status === 'Done' ? '✅' : entry.status === 'In Progress' ? '🔄' : '⏳';
+
+      resultDiv.innerHTML = `
+        <div class="track-status-card">
+          <div class="ts-row"><span class="ts-label">🎫 Tracking No.</span><span class="ts-val" style="color:var(--green);font-size:1rem;">${entry.trackNum}</span></div>
+          <div class="ts-row"><span class="ts-label">👤 Naam</span><span class="ts-val">${entry.name}</span></div>
+          <div class="ts-row"><span class="ts-label">📋 Vishay</span><span class="ts-val">${entry.subject}</span></div>
+          <div class="ts-row"><span class="ts-label">🕐 Submit Time</span><span class="ts-val">${entry.time}</span></div>
+          <div class="ts-row"><span class="ts-label">📊 Status</span><span class="ts-val"><span class="status-badge ${statusClass}">${statusEmoji} ${entry.status || 'Pending'}</span></span></div>
+          ${entry.remark ? `
+          <div class="admin-reply-box">
+            <h5>💬 Admin ka Reply:</h5>
+            <p>${entry.remark}</p>
+          </div>` : '<p style="font-size:.78rem;color:#aaa;margin-top:10px;text-align:center;">Admin ne abhi reply nahi kiya hai — jald milega.</p>'}
+        </div>`;
+    })
+    .catch(() => {
+      resultDiv.innerHTML = '<div class="track-not-found">❌ Load nahi hua. Internet check karein.</div>';
+    });
+  };
+
   // ── ADMIN CREDENTIALS ──
   const A_USER = '8960947991';
   const A_PASS = 'Shivamgupta$264491';
+
+  let sessionInterval = null;
 
   window.openAdmin = function() {
     document.getElementById('adminPanel').style.display = 'block';
@@ -511,8 +622,6 @@
     document.getElementById('sessionTimer').style.display = 'none';
     document.getElementById('timerCount').style.color = '#ffd24c';
   };
-  let sessionInterval = null;
-
   window.doLogin = function() {
     const u = document.getElementById('aUser').value.trim();
     const p = document.getElementById('aPass').value;
@@ -527,11 +636,10 @@
   };
 
   function startSessionTimer() {
-    let secs = 5 * 60; // 5 minutes
+    let secs = 5 * 60;
     const timerEl = document.getElementById('timerCount');
     const timerWrap = document.getElementById('sessionTimer');
     timerWrap.style.display = 'inline-block';
-
     if (sessionInterval) clearInterval(sessionInterval);
     sessionInterval = setInterval(function() {
       secs--;
@@ -552,9 +660,7 @@
     const list = document.getElementById('msgList');
     list.innerHTML = '<div class="no-msgs">⏳ Messages load ho rahe hain...</div>';
 
-    fetch(BIN_URL + '/latest', {
-      headers: { 'X-Master-Key': API_KEY }
-    })
+    fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': API_KEY } })
     .then(r => r.json())
     .then(data => {
       const entries = (data.record && data.record.messages) ? data.record.messages : [];
@@ -583,6 +689,7 @@
 
     list.innerHTML = '';
     entries.forEach((entry, idx) => {
+      const statusClass = entry.status === 'Done' ? 'status-done' : entry.status === 'In Progress' ? 'status-progress' : 'status-pending';
       const div = document.createElement('div');
       div.className = 'msg-card' + (entry.read ? '' : ' unread');
       div.innerHTML = `
@@ -590,18 +697,33 @@
           <span class="mc-name">👤 ${entry.name || '—'}</span>
           <span class="mc-time">🕐 ${entry.time || '—'}</span>
         </div>
-        <span class="mc-subject ${entry.read ? '' : 'new'}">${entry.subject || '—'}</span>
-        <p class="mc-msg" style="margin-top:6px;">💬 ${entry.message || '—'}</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="mc-subject ${entry.read ? '' : 'new'}">${entry.subject || '—'}</span>
+          <span style="font-size:.7rem;font-weight:700;color:#888;">🎫 ${entry.trackNum || '—'}</span>
+          <span class="status-badge ${statusClass}">${entry.status || 'Pending'}</span>
+        </div>
+        <p class="mc-msg">💬 ${entry.message || '—'}</p>
         <div class="mc-meta">
           <span>📱 ${entry.mobile || '—'}</span>
           <span>📧 ${entry.email || '—'}</span>
           ${entry.state && entry.state !== 'Not provided' ? '<span>🗺️ ' + entry.state + '</span>' : ''}
         </div>
-        <div class="msg-actions">
-          ${!entry.read
-            ? '<button class="mark-read-btn" onclick="markRead(' + idx + ')">✓ Read</button>'
-            : '<span style="font-size:.72rem;color:var(--green);font-weight:600;">✅ Read</span>'}
-          <button class="delete-btn" onclick="deleteMsg(' + idx + ')">🗑️ Delete</button>
+
+        <!-- ADMIN REMARK & STATUS -->
+        <div class="remark-section">
+          <label>📝 Admin Reply / Remark (customer ko dikhega):</label>
+          ${entry.remark ? '<div class="existing-remark">✅ Current Reply: ' + entry.remark + '</div>' : ''}
+          <textarea class="remark-inp" id="remark_${idx}" placeholder="Yahan reply likhein...">${entry.remark || ''}</textarea>
+          <div style="display:flex;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;">
+            <select class="status-select" id="status_${idx}">
+              <option value="Pending" ${(entry.status||'Pending')==='Pending'?'selected':''}>⏳ Pending</option>
+              <option value="In Progress" ${entry.status==='In Progress'?'selected':''}>🔄 In Progress</option>
+              <option value="Done" ${entry.status==='Done'?'selected':''}>✅ Done</option>
+            </select>
+            <button class="save-remark-btn" onclick="saveRemark(${idx})">💾 Save Reply</button>
+            ${!entry.read ? '<button class="mark-read-btn" onclick="markRead(' + idx + ')">✓ Read</button>' : '<span style="font-size:.72rem;color:var(--green);font-weight:600;">✅ Read</span>'}
+            <button class="delete-btn" onclick="deleteMsg(${idx})">🗑️ Delete</button>
+          </div>
         </div>`;
       list.appendChild(div);
     });
@@ -614,6 +736,19 @@
       body: JSON.stringify({ messages })
     });
   }
+
+  window.saveRemark = function(idx) {
+    const remark = document.getElementById('remark_' + idx).value.trim();
+    const status = document.getElementById('status_' + idx).value;
+    fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': API_KEY } })
+    .then(r => r.json())
+    .then(data => {
+      const msgs = data.record.messages || [];
+      if (msgs[idx]) { msgs[idx].remark = remark; msgs[idx].status = status; msgs[idx].read = true; }
+      return updateBin(msgs);
+    })
+    .then(() => { alert('✅ Reply save ho gaya!'); window.loadMsgs(); });
+  };
 
   window.markRead = function(idx) {
     fetch(BIN_URL + '/latest', { headers: { 'X-Master-Key': API_KEY } })
